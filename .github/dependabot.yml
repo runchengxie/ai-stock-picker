@@ -3,6 +3,12 @@ updates:
   - package-ecosystem: uv
     directory: /
     schedule: {interval: weekly}
+    groups:
+      python-patches:
+        patterns: ["*"]
+        # Keep individually reviewed lock updates eligible for the single-package gate.
+        exclude-patterns: ["pytest", "pytest-cov", "ruff", "build", "tomli", "ty"]
+        update-types: ["patch"]
   - package-ecosystem: github-actions
     directory: /
     schedule: {interval: weekly}
@@ -12,3 +18,6 @@ updates:
       codeql-security:
         applies-to: security-updates
         patterns: ["github/codeql-action*"]
+      action-patches:
+        patterns: ["*"]
+        update-types: ["patch"]
