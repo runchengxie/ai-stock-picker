@@ -7,26 +7,11 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "astro dev",
-    "check": "astro check",
-    "build": "astro build",
-    "preview": "astro preview",
+    "check": "node --check public/app.js && node --check public/note.js && node --test tests/site/research-model.test.mjs",
+    "build": "uv run --locked --only-group site python -m scripts.site.generate",
     "test:browser": "playwright test"
   },
-  "dependencies": {
-    "@astrojs/markdown-remark": "^7.3.2",
-    "astro": "7.4.7"
-  },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
-    "@playwright/test": "^1.63.0",
-    "@types/node": "^24.19.0",
-    "typescript": "^6.0.3"
-  },
-  "overrides": {
-    "svgo": {
-      "css-select": "7.0.0",
-      "css-what": "8.1.0"
-    }
+    "@playwright/test": "1.63.0"
   }
 }

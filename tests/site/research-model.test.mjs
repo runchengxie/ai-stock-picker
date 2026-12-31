@@ -4,7 +4,7 @@ import {
   passRate,
   returnRows,
   sortedDays,
-} from "../../site/research-model.mjs";
+} from "../../public/research-model.mjs";
 
 test("publication rate retains its own denominator", () => {
   assert.equal(passRate(7, 18), 7 / 18);

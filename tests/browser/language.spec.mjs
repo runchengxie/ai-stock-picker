@@ -73,7 +73,7 @@ test('missing Chinese catalog falls back to an operable English page', async ({ 
 test('a note enables its selector only after the navigation handler is ready', async ({ page }) => {
   let release;
   const scriptsReady = new Promise((resolve) => { release = resolve; });
-  await page.route('**/_astro/*.js', async (route) => {
+  await page.route('**/note.js', async (route) => {
     await scriptsReady;
     await route.continue();
   });

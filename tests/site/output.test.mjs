@@ -12,7 +12,7 @@ const required = [
   ]),
 ];
 
-test('Astro build emits the homepage, tool page, and bilingual research notes', async () => {
+test('Static build emits the homepage, tool page, and bilingual research notes', async () => {
   for (const route of required) {
     await readFile(file(route));
   }
@@ -61,5 +61,15 @@ test('previously published broken language links redirect to the matching note',
       const html = await readFile(file(`${oldRoute}/index.html`), 'utf8');
       assert.ok(html.includes(`url=/ai-stock-picker/${target}`), oldRoute);
     }
+  }
+});
+
+test('every note has linkable headings and expandable source details', async () => {
+  for (const route of required.filter((name) => name.includes('research/'))) {
+    const html = await readFile(file(route), 'utf8');
+    assert.match(html, /<details>\s*<summary>[^<]+<\/summary>/, route);
+    assert.match(html, /<h1 id="[^"]+">/, route);
+    assert.match(html, /<h2 id="[^"]+">/, route);
+    assert.doesNotMatch(html, /&lt;details&gt;/, route);
   }
 });

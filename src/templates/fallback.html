@@ -1,0 +1,32 @@
+{% set s = snapshot.studies %}
+{% set models = s.models.models %}
+{% set rules = s.guarded.returns.H1 %}
+{% set numeric = s.numeric.primary %}
+{% set turnover = s.turnover.rows.true_3d_b15_e8_margin001_maxnew2_carry %}
+{% set rehearsal = snapshot.daily.offline_rehearsal %}
+<table>
+  <caption>Reviewed research results · reviewed {{ snapshot.reviewed_on }}</caption>
+  <tbody>
+    <tr><th scope="row">Model stability checks passed</th>
+      <td>{{ s.stability.passed }} / {{ s.stability.calls }}</td></tr>
+    <tr><th scope="row">Explanation checks: Flash / Pro</th>
+      <td>{{ models.flash.publication_passes }} / {{ models.flash.calls }} · {{ models.pro.publication_passes }} / {{ models.pro.calls }}</td></tr>
+    <tr><th scope="row">First rule adjustment · one session</th>
+      <td>{{ "%.2f"|format(rules.numeric * 100) }}% original · {{ "%.2f"|format(rules.guarded * 100) }}% adjusted</td></tr>
+    <tr><th scope="row">Revised numeric rule · three sessions</th>
+      <td>{{ "%.2f"|format(numeric.NUMERIC.H3.total_return * 100) }}% original · {{ "%.2f"|format(numeric.NUMERIC_V2.H3.total_return * 100) }}% revised</td></tr>
+    <tr><th scope="row">Turnover experiment</th>
+      <td>{{ "%.0f"|format(turnover.target_name_turnover_per_rebalance * 100) }}% turnover · {{ "%.2f"|format(turnover.mean_stale_candidate_fraction * 100) }}% held stocks outside current pool</td></tr>
+  </tbody>
+</table>
+<p>{% if snapshot.daily.rows %}{{ snapshot.daily.rows|length }} reviewed daily observations{% else %}No verified continuous daily series is included.{% endif %}</p>
+<p>{% if rehearsal %}Offline rehearsal on {{ rehearsal.date }} for the {{ rehearsal.signal_date }} signal: {{ rehearsal.model_calls }} model calls. The bounded choice did not change; the veto matched the simple rule. This was not live performance.{% else %}No offline rehearsal is included in this snapshot.{% endif %}</p>
+<p>Historical research only. This is not strict point-in-time or qualified out-of-sample evidence.</p>
+<details>
+  <summary>Source files and SHA-256 fingerprints</summary>
+  <ul>
+    {% for source in snapshot.sources %}
+    <li><code>{{ source.file }}</code> · SHA-256 <code>{{ source.sha256 }}</code></li>
+    {% endfor %}
+  </ul>
+</details>

@@ -16,8 +16,8 @@ on:
         "playwright.config.mjs",
         "package.json",
         "package-lock.json",
-        "astro.config.mjs",
-        "tsconfig.json",
+        "pyproject.toml",
+        "uv.lock",
         ".github/workflows/pages.yml",
       ]
   pull_request:
@@ -34,8 +34,8 @@ on:
         "playwright.config.mjs",
         "package.json",
         "package-lock.json",
-        "astro.config.mjs",
-        "tsconfig.json",
+        "pyproject.toml",
+        "uv.lock",
         ".github/workflows/pages.yml",
       ]
   workflow_dispatch:
@@ -54,6 +54,10 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.11"
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
@@ -63,11 +67,9 @@ jobs:
         run: npm ci
       - name: Check site source and behavior
         run: |
-          node --check src/scripts/app.js
           node --check public/language.js
           node --check public/tool.js
           node --check public/theme.js
-          node --test tests/site/research-model.test.mjs tests/site/research-notes.test.mjs
           python -m json.tool public/locales/en.json > /dev/null
           python -m json.tool public/locales/zh-CN.json > /dev/null
           npm run check
@@ -78,20 +80,10 @@ jobs:
           release_tag=$(python -c 'import json; print(json.load(open("site/research-source.json"))["release_tag"])')
           gh release download "$release_tag" --repo "$GITHUB_REPOSITORY" \
             --pattern research.json --dir "$RUNNER_TEMP/aipick-research-download"
-      - name: Check provenance and stage the public snapshot
-        run: |
-          python scripts/site/stage_snapshot.py \
-            --snapshot "$RUNNER_TEMP/aipick-research-download/research.json" \
-            --output "$RUNNER_TEMP/aipick-research-data/research.json"
-      - name: Build the static Astro site
+      - name: Validate the pinned snapshot and build the static site
         env:
-          AIPICK_RESEARCH_SNAPSHOT: ${{ runner.temp }}/aipick-research-data/research.json
-        run: npm run build -- --outDir "$RUNNER_TEMP/aipick-pages-site"
-      - name: Add the validated browser data asset
-        run: |
-          mkdir -p "$RUNNER_TEMP/aipick-pages-site/data"
-          cp "$RUNNER_TEMP/aipick-research-data/research.json" \
-            "$RUNNER_TEMP/aipick-pages-site/data/research.json"
+          AIPICK_RESEARCH_SNAPSHOT: ${{ runner.temp }}/aipick-research-download/research.json
+        run: uv run --locked --only-group site python -m scripts.site.generate --outDir "$RUNNER_TEMP/aipick-pages-site"
       - name: Verify generated routes and fallback content
         env:
           AIPICK_SITE_OUTPUT: ${{ runner.temp }}/aipick-pages-site
