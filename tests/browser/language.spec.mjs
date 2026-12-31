@@ -92,13 +92,16 @@ test('the bilingual lead and bars match the reviewed snapshot on mobile', async 
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto('./');
   const { studies: { stability } } = await (await page.request.get('data/research.json')).json();
-  const { passed, calls, required } = stability;
+  const { passed, calls, required, days } = stability;
   for (const locale of ['en', 'zh-CN']) {
     await page.selectOption('#language', locale);
     await expect(page.locator('html')).toHaveAttribute('lang', locale);
     await expect(page.locator('.spread h1')).toContainText(String(passed));
     await expect(page.locator('.spread h1')).toContainText(String(calls));
     await expect(page.locator('.intro')).toContainText(String(required));
+    await expect(page.locator('.intro')).toContainText(String(days));
+    await expect(page.locator('.plate figcaption')).toContainText(locale === 'en' ? /return/i : '收益');
+    await expect(page.locator('.spread')).not.toContainText(/\{\w+\}/);
     await expect(page.locator('.measure strong')).toHaveText([passed, required].map(n => `${n} / ${calls}`));
     await expect(page.locator('#notes a')).toHaveCount(6);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
@@ -129,5 +132,22 @@ test('ink hatching preserves the reviewed bar lengths and the zero baseline', as
       expect(Math.abs(bar.offset)).toBeLessThan(0.1);
       expect(Math.abs(bar.length - bar.expected)).toBeLessThan(0.1);
     }
+  }
+});
+
+test('the English lead and its meaning survive a script failure', async ({ browser, baseURL }) => {
+  const offline = await browser.newPage({ baseURL, javaScriptEnabled: false });
+  const online = await browser.newPage({ baseURL });
+  try {
+    await offline.goto('./');
+    await online.goto('./');
+    await expect(online.locator('#research-app')).toBeVisible();
+    for (const selector of ['.spread h1', '.intro', '.plate figcaption', '.footer p']) {
+      await expect(offline.locator(selector)).toHaveText(await online.locator(selector).innerText());
+    }
+    await expect(offline.locator('#fallback')).toBeVisible();
+  } finally {
+    await offline.close();
+    await online.close();
   }
 });

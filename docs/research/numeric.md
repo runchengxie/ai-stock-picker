@@ -1,12 +1,12 @@
 ---
-title: "Did the revised numeric rule do better?"
+title: "How much did the revised scoring rule cut losses?"
 summary: "We compared a revised scoring rule and a retention buffer with earlier numeric selections."
 date: 2026-07-17
 language: en
 slug: numeric
 ---
 
-# Did the revised numeric rule do better?
+# How much did the revised scoring rule cut losses?
 
 English · [简体中文](../zh-CN/research/numeric.md)
 
