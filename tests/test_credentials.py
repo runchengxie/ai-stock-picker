@@ -265,6 +265,36 @@ def test_rejects_path_replacement_during_read(
     assert path.read_text(encoding="utf-8").endswith("replacement\n")
 
 
+@pytest.mark.parametrize("replacement", ["file", "symlink", "missing"])
+def test_rechecks_path_even_when_open_file_is_unchanged(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, replacement: str
+) -> None:
+    directory = tmp_path / "active"
+    directory.mkdir()
+    path = _write_credentials(directory / "key.env", "DEEPSEEK_API_KEY=original\n")
+    moved = tmp_path / "previous"
+    real_read = os.read
+
+    def moving_read(descriptor: int, size: int) -> bytes:
+        chunk = real_read(descriptor, size)
+        if chunk and not moved.exists():
+            # Moving the parent leaves the open file and its timestamps intact.
+            directory.rename(moved)
+            directory.mkdir()
+            if replacement == "file":
+                _write_credentials(path, "DEEPSEEK_API_KEY=other\n")
+            elif replacement == "symlink":
+                path.symlink_to(moved / path.name)
+        return chunk
+
+    monkeypatch.setattr(os, "read", moving_read)
+    with pytest.raises(CredentialFileError) as error:
+        load_provider_api_key("deepseek", path)
+    assert moved.is_dir()
+    assert str(path) not in str(error.value)
+    assert "original" not in str(error.value)
+
+
 def test_rejects_same_inode_modified_during_read(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
