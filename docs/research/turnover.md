@@ -1,12 +1,12 @@
 ---
-title: "Can fewer replacements solve high turnover?"
+title: "What did we give up by limiting replacements?"
 summary: "We tested whether limiting new stocks at each rebalance could reduce turnover without keeping unsuitable holdings."
 date: 2026-07-18
 language: en
 slug: turnover
 ---
 
-# Can fewer replacements solve high turnover?
+# What did we give up by limiting replacements?
 
 English · [简体中文](../zh-CN/research/turnover.md)
 

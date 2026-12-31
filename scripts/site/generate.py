@@ -46,14 +46,14 @@ def generate(snapshot: Path, output: Path) -> None:
         undefined=StrictUndefined,
         autoescape=True,
     )
-    home = templates.get_template("index.html").render(
-        base=BASE, snapshot=data, notes=notes
-    )
     page = templates.get_template("note.html")
     catalogs = {
         lang: json.loads((ROOT / f"public/locales/{lang}.json").read_bytes())
         for lang in ("en", "zh-CN")
     }
+    home = templates.get_template("index.html").render(
+        base=BASE, snapshot=data, notes=notes, cat=catalogs["en"]
+    )
     output.mkdir(parents=True, exist_ok=False)
     shutil.copytree(ROOT / "public", output, dirs_exist_ok=True)
     (output / "data").mkdir()

@@ -1,12 +1,12 @@
 ---
-title: "Daily observations: what do we actually have?"
-summary: "We explain what the available offline rehearsal shows and why it is not a verified daily performance record."
+title: "What daily records can we verify?"
+summary: "This release contains one offline rehearsal from July 18, 2026. It includes no verified series of daily decisions."
 date: 2026-07-18
 language: en
 slug: daily
 ---
 
-# Daily observations: what do we actually have?
+# What daily records can we verify?
 
 English · [简体中文](../zh-CN/research/daily.md)
 
@@ -16,27 +16,27 @@ Historical replay helps debug an idea. A daily observation asks a different ques
 
 ## What is included now
 
-The reviewed website snapshot does **not** include a verified continuous daily series. This does not establish that no other files exist; it means no such series has been verified and published in this snapshot. The available note records an offline rehearsal run on July 18, 2026 for the July 17 signal date.
+The published material covers one offline rehearsal on July 18, 2026, using the July 17 signal. It contains no verified series of daily decisions.
 
-The rehearsal used prepared responses, made zero OpenAI/DeepSeek API calls, and measured no later returns. It is not recent model performance.
+We used prepared responses, made no calls to OpenAI or DeepSeek, and measured no subsequent returns.
 
 ## What the rehearsal found
 
-The bounded selection repeated the numeric Top10. A majority veto changed one stock, but a simple deterministic control made the same stock change. The exercise therefore did not show that GPT added useful information.
+When we restricted the choices, the ten picks matched the original scoring rule. A majority veto replaced one stock. A simple rule made the same swap, so the rehearsal showed no added information from GPT.
 
-It did find a provenance problem: the frozen plan named DeepSeek while the shadow manifest named OpenAI. The run remains an unbound historical rehearsal. Reproducible selections do not fix that mismatch.
+The plan named DeepSeek, but the rehearsal manifest named OpenAI. We could reproduce the stock list without being able to verify that the run followed the original plan.
 
 Three repeated logical runs were recorded, but duplicate response bytes and shared timestamps do not establish independent model samples.
 
 ## What comes next
 
-Future publication must validate the owner day bundle: three repetitions, the consensus, file hashes, and the frozen decision/launch bindings. Failed terminal states stay in the series; do not remove failed days to make the picture look better.
+Before publishing a day’s record, we need to check the three runs, their consensus and the file hashes. We also need to match the decisions and run settings to the plan saved beforehand. We keep failed days in the record.
 
 The page has an importer for these validated day bundles. It publishes only date, model/arm, status, valid repetition count, and evidence fingerprints. It does not publish stock lists, Prompts, raw responses, credentials, or machine paths. Without outcome data and a specified execution method, it does not draw return curves.
 
 ## What this still cannot prove
 
-A complete launch binding shows which inputs and model were used. It does not repair missing historical timing proof or turn a research-only record into qualified out-of-sample evidence.
+Even a complete record of the inputs and model cannot establish when those inputs first became available. The rehearsal cannot serve as an independent out-of-sample test.
 
 For the import and release steps, see [Website maintenance](../showcase.md).
 

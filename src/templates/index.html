@@ -8,9 +8,9 @@
     <script src="{{ base }}theme.js"></script>
     <meta
       name="description"
-      content="Reviewed stock-ranking research results, model tests, and daily-observation limitations."
+      content="{{ cat['research.description'] }}"
     />
-    <title>AI Stock Picker — Research results</title>
+    <title>{{ cat['research.pageTitle'] }}</title>
     <link rel="icon" href="{{ base }}icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="{{ base }}styles.css" />
     <link rel="stylesheet" href="{{ base }}research.css" />
@@ -56,23 +56,23 @@
     </header>
     <main id="main" class="wrap research-main">
       {% set study = snapshot.studies.stability %}
-      <section class="spread" data-passed="{{ study.passed }}" data-calls="{{ study.calls }}" data-required="{{ study.required }}">
+      <section class="spread" data-days="{{ study.days }}" data-passed="{{ study.passed }}" data-calls="{{ study.calls }}" data-required="{{ study.required }}">
         <div class="lead">
           <p class="kicker" data-i18n="research.kicker">Historical research · Model stability</p>
-          <h1 data-i18n="research.title">{{ study.passed }} of {{ study.calls }} model calls returned usable picks</h1>
-          <p class="intro" data-i18n="research.intro">We needed {{ study.required }} usable results to assess whether changing the order of stocks affected the picks. These tests do not establish readiness for live trading.</p>
+          <h1 data-i18n="research.title">{{ cat['research.title'].format(**study) }}</h1>
+          <p class="intro" data-i18n="research.intro">{{ cat['research.intro'].format(**study) }}</p>
           <p id="reviewed-date" class="byline">{{ snapshot.reviewed_on }}</p>
           <figure class="plate">
-            {% for key, label, count in [('passed', 'Usable', study.passed), ('required', 'Required', study.required)] %}
+            {% for key, count in [('passed', study.passed), ('required', study.required)] %}
             <div class="measure">
-              <span data-i18n="research.{{ key }}">{{ label }}</span>
+              <span data-i18n="research.{{ key }}">{{ cat['research.' ~ key] }}</span>
               <span class="measure-track" aria-hidden="true">
                 <span class="ink-fill" style="--width: {{ count / study.calls * 100 }}%"></span>
               </span>
               <strong>{{ count }} / {{ study.calls }}</strong>
             </div>
             {% endfor %}
-            <figcaption data-i18n="research.caption">The bars count usable responses. They do not measure investment returns.</figcaption>
+            <figcaption data-i18n="research.caption">{{ cat['research.caption'].format(**study) }}</figcaption>
           </figure>
         </div>
         <aside id="notes" class="rail">
@@ -139,11 +139,7 @@
       </div>
     </main>
     <footer class="wrap footer">
-      <p data-i18n="research.limit">
-        Historical research and workflow observations only. Candidate pools were
-        reconstructed later; these results do not establish strict historical
-        timing, qualified out-of-sample evidence, or readiness for live trading.
-      </p>
+      <p data-i18n="research.limit">{{ cat['research.limit'] }}</p>
       <div class="footer-top">
         <a
           href="https://github.com/runchengxie/ai-stock-picker"

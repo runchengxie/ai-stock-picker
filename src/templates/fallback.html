@@ -7,7 +7,7 @@
 <table>
   <caption>Reviewed research results · reviewed {{ snapshot.reviewed_on }}</caption>
   <tbody>
-    <tr><th scope="row">Model stability checks passed</th>
+    <tr><th scope="row">Responses that passed both list and explanation checks</th>
       <td>{{ s.stability.passed }} / {{ s.stability.calls }}</td></tr>
     <tr><th scope="row">Explanation checks: Flash / Pro</th>
       <td>{{ models.flash.publication_passes }} / {{ models.flash.calls }} · {{ models.pro.publication_passes }} / {{ models.pro.calls }}</td></tr>
@@ -20,8 +20,8 @@
   </tbody>
 </table>
 <p>{% if snapshot.daily.rows %}{{ snapshot.daily.rows|length }} reviewed daily observations{% else %}No verified continuous daily series is included.{% endif %}</p>
-<p>{% if rehearsal %}Offline rehearsal on {{ rehearsal.date }} for the {{ rehearsal.signal_date }} signal: {{ rehearsal.model_calls }} model calls. The bounded choice did not change; the veto matched the simple rule. This was not live performance.{% else %}No offline rehearsal is included in this snapshot.{% endif %}</p>
-<p>Historical research only. This is not strict point-in-time or qualified out-of-sample evidence.</p>
+<p>{% if rehearsal %}Offline rehearsal on {{ rehearsal.date }} for the {{ rehearsal.signal_date }} signal: {{ rehearsal.model_calls }} model calls. The stock list matched the original ranking. A simple rule made the same swap as the veto. No returns were measured.{% else %}No offline rehearsal is included in this snapshot.{% endif %}</p>
+<p>Historical research only. We cannot verify what information was available at the time or treat this as an independent out-of-sample test.</p>
 <details>
   <summary>Source files and SHA-256 fingerprints</summary>
   <ul>
