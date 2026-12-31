@@ -50,7 +50,12 @@ def load_provider_api_key(
         payload = _bounded_read(descriptor)
         final = os.fstat(descriptor)
         _validate_file_metadata(final)
-        if _file_snapshot(initial) != _file_snapshot(final):
+        # The descriptor still refers to the original file after a path swap.
+        # Check the name independently without following a replacement symlink.
+        snapshot = _file_snapshot(final)
+        if snapshot != _file_snapshot(initial) or snapshot != _file_snapshot(
+            os.lstat(path)
+        ):
             raise CredentialFileError("credential file changed while reading")
     except OSError:
         raise CredentialFileError(
