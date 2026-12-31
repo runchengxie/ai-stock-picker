@@ -93,7 +93,7 @@ function bars(rows, max, signed = false) {
         throw new Error("Missing chart value");
       const width = Math.min(100, Math.max(0, (Math.abs(value) / max) * 100));
       const label = text(key);
-      return `<div class="bar-row"><span class="bar-label">${escape(label)}</span><div class="bar-track ${signed && value < 0 ? "negative" : ""}" aria-hidden="true"><div class="bar-fill ${color ?? ""}" style="--width:${width}%"></div></div><span class="bar-value">${escape(display ?? percent(value))}</span></div>`;
+      return `<div class="bar-row"><span class="bar-label">${escape(label)}</span><div class="bar-track ${signed && value < 0 ? "negative" : ""}" aria-hidden="true"><div class="bar-fill ink-fill ${color ?? ""}" style="--width:${width}%"></div></div><span class="bar-value">${escape(display ?? percent(value))}</span></div>`;
     })
     .join("");
   const endpoints = signed

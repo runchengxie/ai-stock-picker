@@ -104,3 +104,30 @@ test('the bilingual lead and bars match the reviewed snapshot on mobile', async 
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   }
 });
+
+test('ink hatching preserves the reviewed bar lengths and the zero baseline', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.locator('#research-app')).toBeVisible();
+  for (const width of [1280, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    const bars = await page.locator('.measure .ink-fill, .bar-track .bar-fill').evaluateAll(nodes =>
+      nodes.map(node => {
+        const style = getComputedStyle(node);
+        const track = node.parentElement.getBoundingClientRect();
+        const fill = node.getBoundingClientRect();
+        return {
+          ink: style.backgroundImage.includes('repeating-linear-gradient'),
+          length: fill.width,
+          expected: track.width * parseFloat(style.getPropertyValue('--width')) / 100,
+          offset: node.parentElement.classList.contains('negative') ? track.right - fill.right : fill.left - track.left,
+        };
+      }));
+    await expect(page.locator('.measure .ink-fill')).toHaveCount(2);
+    expect(bars.length).toBeGreaterThan(2);
+    for (const bar of bars) {
+      expect(bar.ink).toBe(true);
+      expect(Math.abs(bar.offset)).toBeLessThan(0.1);
+      expect(Math.abs(bar.length - bar.expected)).toBeLessThan(0.1);
+    }
+  }
+});

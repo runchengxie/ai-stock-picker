@@ -130,11 +130,12 @@ aside.rail {
   font-size: .9rem;
   font-variant-numeric: tabular-nums;
 }
-.measure [aria-hidden] {
-  height: .65rem;
-  background: linear-gradient(to right, var(--bar, var(--ink)) var(--share), var(--chart-track) var(--share));
+.measure-track {
+  height: .95rem;
+  background: var(--surface);
+  overflow: hidden;
 }
-.measure:first-child { --bar: var(--orange); }
+.measure:first-child .ink-fill { color: var(--orange); }
 .note-page :is(pre, table), .fallback table { display: block; overflow-x: auto; }
 .note-page a { text-decoration: underline; text-underline-offset: .2em; }
 .note-page h1 { font-size: clamp(2rem, 4vw, 3.5rem); letter-spacing: -.03em; }
@@ -271,19 +272,18 @@ aside.rail {
 }
 .bar-track {
   height: 15px;
-  background: var(--chart-track);
-  border-radius: 3px;
+  background: var(--surface);
   position: relative;
   overflow: hidden;
 }
-.bar-fill {
+.ink-fill {
+  display: block;
   height: 100%;
   width: var(--width);
-  background: var(--chart-green);
-  border-radius: 3px;
+  color: var(--chart-green);
 }
 .bar-fill.orange {
-  background: var(--chart-orange);
+  color: var(--chart-orange);
 }
 .bar-value {
   text-align: right;
@@ -294,7 +294,7 @@ aside.rail {
 .bar-track.negative .bar-fill {
   position: absolute;
   right: 0;
-  background: var(--chart-negative);
+  color: var(--chart-negative);
 }
 .bar-track.negative:after {
   content: "";
@@ -332,6 +332,8 @@ aside.rail {
 table {
   width: 100%;
   border-collapse: collapse;
+  border-block: 1.5px solid var(--ink);
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   line-height: 1.8;
 }
@@ -349,6 +351,7 @@ td {
   vertical-align: top;
 }
 thead th {
+  border-bottom-color: var(--ink);
   color: var(--muted);
   font-weight: 500;
   white-space: nowrap;
@@ -534,4 +537,54 @@ tbody th {
 .study-grid > *,
 .topline > * {
   min-width: 0;
+}
+
+/* Keep the etched outline inside the measured extent. */
+.ink-fill {
+  --ink-soft: currentColor;
+  --ink-faint: currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: -1px;
+  border-radius: 1.1px .3px .8px 1.3px / .8px 1.2px .4px 1px;
+  background-color: transparent;
+  background-image:
+    repeating-linear-gradient(
+      43deg,
+      transparent 0 .55px,
+      currentColor .55px 1.25px,
+      transparent 1.25px 2.55px,
+      currentColor 2.55px 3.45px,
+      transparent 3.45px 4.55px,
+      currentColor 4.55px 5.15px,
+      transparent 5.15px 6.75px,
+      currentColor 6.75px 7.65px,
+      transparent 7.65px 8.9px
+    ),
+    repeating-linear-gradient(
+      47deg,
+      transparent 0 .6px,
+      var(--ink-soft) .6px 1.15px,
+      transparent 1.15px 2.75px,
+      var(--ink-soft) 2.75px 3.35px,
+      transparent 3.35px 5.7px
+    ),
+    repeating-linear-gradient(
+      39deg,
+      transparent 0 2.2px,
+      var(--ink-faint) 2.2px 2.65px,
+      transparent 2.65px 7.1px
+    );
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+@supports (color: color-mix(in srgb, red 50%, transparent)) {
+  .ink-fill {
+    --ink-soft: color-mix(in srgb, currentColor 56%, transparent);
+    --ink-faint: color-mix(in srgb, currentColor 34%, transparent);
+  }
+}
+
+@media (forced-colors: active) {
+  .ink-fill { background-image: none; outline-color: CanvasText; }
 }
