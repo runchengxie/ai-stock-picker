@@ -87,3 +87,20 @@ test('a note enables its selector only after the navigation handler is ready', a
   await page.locator('#language').selectOption('en');
   await expect(page).toHaveURL(/\/ai-stock-picker\/research\/daily\/$/);
 });
+
+test('the bilingual lead and bars match the reviewed snapshot on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto('./');
+  const { studies: { stability } } = await (await page.request.get('data/research.json')).json();
+  const { passed, calls, required } = stability;
+  for (const locale of ['en', 'zh-CN']) {
+    await page.selectOption('#language', locale);
+    await expect(page.locator('html')).toHaveAttribute('lang', locale);
+    await expect(page.locator('.spread h1')).toContainText(String(passed));
+    await expect(page.locator('.spread h1')).toContainText(String(calls));
+    await expect(page.locator('.intro')).toContainText(String(required));
+    await expect(page.locator('.measure strong')).toHaveText([passed, required].map(n => `${n} / ${calls}`));
+    await expect(page.locator('#notes a')).toHaveCount(6);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  }
+});
