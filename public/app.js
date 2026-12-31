@@ -1,5 +1,5 @@
-import { passRate, returnRows, sortedDays } from "../../site/research-model.mjs";
-import { savedLanguage, rememberLanguage } from "../../public/language.js";
+import { passRate, returnRows, sortedDays } from "./research-model.mjs";
+import { savedLanguage, rememberLanguage } from "./language.js";
 
 const picker = document.getElementById("language");
 const app = document.getElementById("research-app");

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ lang }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="{{ summary }}" />
+    <title>{{ title }} · AI Stock Picker {{ cat['research.note.eyebrow'] }}</title>
+    <link rel="icon" href="{{ base }}icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="{{ base }}styles.css" />
+    <link rel="stylesheet" href="{{ base }}research.css" />
+    <script src="{{ base }}theme.js"></script>
+  </head>
+  <body>
+    <header class="header wrap">
+      <a class="brand" href="{{ base }}">AI Stock Picker<span class="brand-tag">{{ cat['research.brandTag'] }}</span></a>
+      <nav aria-label="{{ cat['research.nav.main'] }}"><a href="{{ base }}#notes">{{ cat['research.note.all'] }}</a><a href="{{ base }}tool.html">{{ cat['research.note.tool'] }}</a></nav>
+      <label class="language">
+        <span class="sr-only">{{ cat['nav.language'] }}</span>
+        <select id="language" disabled aria-label="{{ cat['nav.language'] }}" data-locale-en="{{ base }}research/{{ slug }}/" data-locale-zh="{{ base }}zh-CN/research/{{ slug }}/">
+          <option value="en" {% if lang == 'en' %}selected{% endif %}>English</option>
+          <option value="zh-CN" {% if lang == 'zh-CN' %}selected{% endif %}>中文</option>
+        </select>
+      </label>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-labelledby="theme-toggle-label"><span class="theme-icon" aria-hidden="true">☾</span><span class="sr-only" id="theme-toggle-label">{{ cat['theme.switchToDark'] }}</span></button>
+    </header>
+    <main id="main" class="wrap research-main note-page">
+      <article><p class="eyebrow">{{ cat['research.note.eyebrow'] }} · {{ date }}</p>{{ body }}</article>
+      {% if lang == 'zh-CN' %}<p class="translation-note">{{ cat['research.note.reference'] }}</p>{% endif %}
+    </main>
+    <footer class="wrap footer"><p>{{ cat['research.note.footer'] }}</p></footer>
+    <script type="module" src="{{ base }}note.js"></script>
+  </body>
+</html>

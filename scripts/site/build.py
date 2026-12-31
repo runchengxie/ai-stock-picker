@@ -183,7 +183,11 @@ def validate_snapshot(data: dict[str, Any]) -> None:
 
 
 def read_snapshot(path: Path, expected_sha256: str) -> dict[str, Any]:
-    raw = path.read_bytes()
+    return parse_snapshot(path.read_bytes(), expected_sha256)
+
+
+def parse_snapshot(raw: bytes, expected_sha256: str) -> dict[str, Any]:
+    """Validate the same bytes that the browser will receive."""
     if hashlib.sha256(raw).hexdigest() != expected_sha256:
         raise ValueError("research snapshot SHA-256 mismatch")
     data = json.loads(raw, object_pairs_hook=_object_pairs)
