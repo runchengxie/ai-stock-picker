@@ -64,8 +64,9 @@ function localizePage() {
   document.querySelector('meta[name="description"]').content = text(
     "research.description",
   );
+  const study = document.querySelector(".spread").dataset;
   document.querySelectorAll("[data-i18n]").forEach((element) => {
-    element.textContent = text(element.dataset.i18n);
+    element.textContent = text(element.dataset.i18n, study);
   });
   document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
     element.setAttribute("aria-label", text(element.dataset.i18nAriaLabel));

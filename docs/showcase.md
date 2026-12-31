@@ -4,6 +4,8 @@ English · [简体中文](zh-CN/showcase.md)
 
 The [research site](https://runchengxie.github.io/ai-stock-picker/) is the main way to read this project's results. The homepage shows reviewed comparisons; each study has a plain-language note in English and Chinese. The [tool page](https://runchengxie.github.io/ai-stock-picker/tool.html) explains how to install and try the CLI. Both are static pages: they do not call an AI model or need an API key.
 
+The lead story and bars use the reviewed stability counts and minimum requirement from the same snapshot as the study cards. The six notes appear beside the story on desktop and below it on phones.
+
 ## What readers can see
 
 The site covers five archived studies: model stability, Flash versus Pro, two rule replays, and a turnover experiment. It keeps failed checks and missing results visible. The current snapshot has no verified continuous daily series; a July 18 offline rehearsal is labeled separately. Results are historical research, not investment advice or evidence that the tool is ready for live trading.

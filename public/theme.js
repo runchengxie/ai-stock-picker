@@ -22,7 +22,7 @@
   function applyTheme(theme) {
     root.dataset.theme = theme;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = theme === "dark" ? "#111814" : "#f7f8f2";
+    if (meta) meta.content = theme === "dark" ? "#1c1c1a" : "#faf9f5";
     const button = document.getElementById(buttonId);
     if (!button) return;
     const dark = theme === "dark";

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <base href="{{ base }}" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f7f8f2" />
+    <meta name="theme-color" content="#faf9f5" />
     <script src="{{ base }}theme.js"></script>
     <meta
       name="description"
@@ -55,15 +55,36 @@
       </button>
     </header>
     <main id="main" class="wrap research-main">
-      <div class="research-heading">
-        <h1 data-i18n="research.title">What have we learned so far?</h1>
-        <p class="research-intro" data-i18n="research.intro">
-          The model tests found reliability problems. Rule-based changes reduced
-          some losses, but none of these studies supports live use. Here are the
-          results, including the ones that did not work.
-        </p>
-        <p id="reviewed-date" class="reviewed-date"></p>
-      </div>
+      {% set study = snapshot.studies.stability %}
+      <section class="spread" data-passed="{{ study.passed }}" data-calls="{{ study.calls }}" data-required="{{ study.required }}">
+        <div class="lead">
+          <p class="kicker" data-i18n="research.kicker">Historical research · Model stability</p>
+          <h1 data-i18n="research.title">{{ study.passed }} of {{ study.calls }} model calls returned usable picks</h1>
+          <p class="intro" data-i18n="research.intro">We needed {{ study.required }} usable results to assess whether changing the order of stocks affected the picks. These tests do not establish readiness for live trading.</p>
+          <p id="reviewed-date" class="byline">{{ snapshot.reviewed_on }}</p>
+          <figure class="plate">
+            {% for key, label, count in [('passed', 'Usable', study.passed), ('required', 'Required', study.required)] %}
+            <div class="measure">
+              <span data-i18n="research.{{ key }}">{{ label }}</span>
+              <span aria-hidden="true" style="--share: {{ count / study.calls * 100 }}%"></span>
+              <strong>{{ count }} / {{ study.calls }}</strong>
+            </div>
+            {% endfor %}
+            <figcaption data-i18n="research.caption">The bars count usable responses. They do not measure investment returns.</figcaption>
+          </figure>
+        </div>
+        <aside id="notes" class="rail">
+          <h2 data-i18n="research.notes.title">Research notes</h2>
+          <ol>
+            {% for slug in ['stability'] + (notes | reject('equalto', 'stability') | list) %}
+            {% set pair = notes[slug] %}
+            <li><a data-note-slug="{{ slug }}"
+             data-note-en="{{ pair.en.title }}" data-note-zh="{{ pair['zh-CN'].title }}"
+             href="{{ base }}research/{{ slug }}/">{{ pair.en.title }} ↗</a></li>
+            {% endfor %}
+          </ol>
+        </aside>
+      </section>
       <p
         id="load-status"
         role="status"
@@ -114,23 +135,6 @@
         <div id="results" class="result-sections"></div>
         <section id="daily" class="daily-section"></section>
       </div>
-      <section id="notes" class="notes-section">
-        <h2 data-i18n="research.notes.title">
-          Read the experiments in plain language
-        </h2>
-        <p data-i18n="research.notes.body">
-          Each note starts with the question, what we tried, what happened, and
-          what to do next. Exact identifiers and methods are kept in the
-          technical section.
-        </p>
-        <div class="notes-links">
-          {% for slug, pair in notes.items() %}
-          <a class="text-link" data-note-slug="{{ slug }}"
-             data-note-en="{{ pair.en.title }}" data-note-zh="{{ pair['zh-CN'].title }}"
-             href="{{ base }}research/{{ slug }}/">{{ pair.en.title }} ↗</a>
-          {% endfor %}
-        </div>
-      </section>
     </main>
     <footer class="wrap footer">
       <p data-i18n="research.limit">
